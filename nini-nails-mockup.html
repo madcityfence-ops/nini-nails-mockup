@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nini Nails & Spa — Madison, WI</title>
+<style>
+  :root{
+    --cream:#FBF4EF;
+    --blush:#F0CFC9;
+    --rose:#C77B72;
+    --plum:#3F2A30;
+    --gold:#C79A56;
+    --ink:#2A1F22;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Helvetica Neue', Arial, sans-serif;
+    line-height:1.5;
+  }
+  @font-face{
+    font-family:'serif-display';
+  }
+  h1,h2,h3, .display{
+    font-family: Georgia, 'Times New Roman', serif;
+    letter-spacing:0.01em;
+  }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+
+  /* NAV */
+  nav{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:22px 6vw;
+    position:sticky; top:0; background:rgba(251,244,239,0.92);
+    backdrop-filter:blur(6px);
+    z-index:50;
+    border-bottom:1px solid rgba(63,42,48,0.08);
+  }
+  .logo{
+    font-size:1.4rem; font-weight:600; color:var(--plum);
+    display:flex; align-items:center; gap:10px;
+  }
+  .logo .mark{
+    width:14px; height:14px; border-radius:50%;
+    background:var(--rose);
+    box-shadow: 18px 0 0 -4px var(--gold), 9px 6px 0 -5px var(--plum);
+  }
+  .navlinks{display:flex; gap:34px; font-size:0.92rem; color:var(--plum); align-items:center;}
+  .navlinks a{opacity:0.75; transition:opacity .2s;}
+  .navlinks a:hover{opacity:1;}
+  .book-btn{
+    background:var(--plum); color:var(--cream);
+    padding:11px 22px; border-radius:30px; font-size:0.88rem;
+    letter-spacing:0.03em;
+    transition:transform .2s, background .2s;
+  }
+  .book-btn:hover{background:var(--rose); transform:translateY(-1px);}
+
+  /* HERO */
+  .hero{
+    display:grid; grid-template-columns:1.1fr 0.9fr;
+    align-items:center; gap:40px;
+    padding:80px 6vw 60px;
+    max-width:1400px; margin:0 auto;
+  }
+  .eyebrow{
+    font-size:0.78rem; letter-spacing:0.18em; text-transform:uppercase;
+    color:var(--rose); font-weight:600; margin-bottom:18px;
+  }
+  .hero h1{
+    font-size:clamp(2.4rem, 4.4vw, 3.6rem);
+    color:var(--plum); line-height:1.08; margin-bottom:22px;
+  }
+  .hero h1 em{font-style:italic; color:var(--rose);}
+  .hero p{
+    font-size:1.05rem; color:#5a474c; max-width:480px; margin-bottom:30px;
+  }
+  .hero-ctas{display:flex; gap:16px; align-items:center; flex-wrap:wrap;}
+  .cta-primary{
+    background:var(--rose); color:#fff; padding:15px 30px; border-radius:30px;
+    font-size:0.95rem; font-weight:600; letter-spacing:0.02em;
+    transition:transform .2s, box-shadow .2s;
+    box-shadow:0 10px 24px -8px rgba(199,123,114,0.6);
+  }
+  .cta-primary:hover{transform:translateY(-2px);}
+  .cta-secondary{
+    font-size:0.92rem; color:var(--plum); border-bottom:1px solid var(--plum);
+    padding-bottom:2px;
+  }
+  .trust-row{
+    display:flex; gap:26px; margin-top:38px; flex-wrap:wrap;
+  }
+  .trust-item{font-size:0.82rem; color:#5a474c;}
+  .trust-item b{display:block; font-size:1.5rem; color:var(--plum); font-family:Georgia,serif;}
+
+  .hero-visual{
+    position:relative; aspect-ratio:4/5; border-radius:28px;
+    background:
+      radial-gradient(circle at 30% 20%, var(--blush), transparent 60%),
+      linear-gradient(160deg, var(--rose) 0%, var(--plum) 100%);
+    overflow:hidden;
+    display:flex; align-items:flex-end; padding:26px;
+  }
+  .hero-visual .swatch-strip{
+    display:flex; gap:10px; flex-wrap:wrap;
+  }
+  .swatch{
+    width:30px; height:30px; border-radius:50%; border:2px solid rgba(255,255,255,0.6);
+  }
+  .hero-tag{
+    position:absolute; top:24px; right:24px;
+    background:rgba(255,255,255,0.9); color:var(--plum);
+    padding:8px 16px; border-radius:20px; font-size:0.78rem; font-weight:600;
+  }
+
+  /* SECTION LABEL */
+  .section-pad{padding:70px 6vw; max-width:1400px; margin:0 auto;}
+  .section-head{margin-bottom:44px; max-width:600px;}
+  .section-head .eyebrow{margin-bottom:10px;}
+  .section-head h2{font-size:2.1rem; color:var(--plum);}
+
+  /* SERVICES */
+  .services-grid{
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr));
+    gap:18px;
+  }
+  .service-card{
+    background:#fff; border-radius:18px; padding:28px;
+    border:1px solid rgba(63,42,48,0.07);
+    transition:transform .2s, box-shadow .2s;
+  }
+  .service-card:hover{transform:translateY(-4px); box-shadow:0 16px 30px -16px rgba(63,42,48,0.25);}
+  .service-card h3{font-size:1.15rem; color:var(--plum); margin-bottom:8px;}
+  .service-card p{font-size:0.88rem; color:#6b585d; margin-bottom:18px;}
+  .service-price{
+    display:flex; justify-content:space-between; align-items:center;
+    font-size:0.85rem; color:var(--rose); font-weight:600;
+    border-top:1px dashed rgba(63,42,48,0.15); padding-top:14px;
+  }
+
+  /* GALLERY */
+  .gallery-band{background:var(--plum); color:var(--cream);}
+  .gallery-band .eyebrow{color:var(--gold);}
+  .gallery-band h2{color:var(--cream);}
+  .gallery-grid{
+    display:grid; grid-template-columns:repeat(5,1fr); gap:12px; margin-top:10px;
+  }
+  .gallery-grid .g{
+    aspect-ratio:1; border-radius:14px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:0.7rem; color:rgba(251,244,239,0.55);
+    text-align:center; padding:10px;
+  }
+  .g1{background:linear-gradient(135deg,#E7B9B0,#C77B72);}
+  .g2{background:linear-gradient(135deg,#D9C29B,#C79A56);}
+  .g3{background:linear-gradient(135deg,#9D7280,#3F2A30);}
+  .g4{background:linear-gradient(135deg,#EFD9D4,#E7B9B0);}
+  .g5{background:linear-gradient(135deg,#C79A56,#9D7280);}
+  .gallery-note{margin-top:18px; font-size:0.82rem; color:rgba(251,244,239,0.6);}
+
+  /* REVIEWS */
+  .reviews-grid{
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); gap:20px;
+  }
+  .review-card{
+    background:var(--blush); border-radius:18px; padding:28px;
+  }
+  .stars{color:var(--gold); font-size:0.95rem; margin-bottom:14px; letter-spacing:2px;}
+  .review-card p{font-size:0.92rem; color:var(--plum); margin-bottom:16px; font-style:italic;}
+  .review-name{font-size:0.82rem; font-weight:700; color:var(--plum);}
+  .review-score-banner{
+    display:flex; align-items:center; gap:14px; margin-bottom:30px;
+  }
+  .review-score-banner .big{font-family:Georgia,serif; font-size:2.6rem; color:var(--plum);}
+
+  /* HOURS / CONTACT */
+  .contact-band{
+    background:var(--cream);
+    display:grid; grid-template-columns:1fr 1fr; gap:40px;
+  }
+  .hours-card, .visit-card{
+    background:#fff; border-radius:20px; padding:36px;
+    border:1px solid rgba(63,42,48,0.07);
+  }
+  .hours-row{
+    display:flex; justify-content:space-between; padding:9px 0;
+    border-bottom:1px solid rgba(63,42,48,0.06); font-size:0.92rem;
+  }
+  .hours-row:last-child{border-bottom:none;}
+  .hours-row.today{color:var(--rose); font-weight:700;}
+  .visit-card h3{color:var(--plum); margin-bottom:16px; font-size:1.2rem;}
+  .visit-line{font-size:0.92rem; color:#5a474c; margin-bottom:10px;}
+  .visit-line b{color:var(--plum);}
+
+  /* FOOTER CTA */
+  .final-cta{
+    text-align:center; padding:90px 6vw; background:var(--rose); color:#fff;
+  }
+  .final-cta h2{font-size:2.3rem; margin-bottom:18px; color:#fff;}
+  .final-cta p{opacity:0.9; margin-bottom:30px;}
+  .final-cta .cta-primary{background:var(--plum); box-shadow:none;}
+
+  footer{
+    padding:30px 6vw; text-align:center; font-size:0.78rem; color:#9b8b8f;
+  }
+
+  @media(max-width:880px){
+    .hero{grid-template-columns:1fr;}
+    .navlinks{display:none;}
+    .contact-band{grid-template-columns:1fr;}
+    .gallery-grid{grid-template-columns:repeat(2,1fr);}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo"><span class="mark"></span>Nini Nails &amp; Spa</div>
+  <div class="navlinks">
+    <a href="#services">Services</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#visit">Visit</a>
+  </div>
+  <a href="#" class="book-btn">Book Now</a>
+</nav>
+
+<section class="hero">
+  <div>
+    <div class="eyebrow">Madison, WI · Open Daily</div>
+    <h1>25 years of <em>precision</em>, one set at a time.</h1>
+    <p>Manicures, pedicures, gel, dip powder, and spa treatments from the team Madison has trusted since day one. Walk in confident, walk out unforgettable.</p>
+    <div class="hero-ctas">
+      <a href="#" class="cta-primary">Book Your Appointment</a>
+      <a href="tel:+16084923846" class="cta-secondary">Call (608) 492-3846</a>
+    </div>
+    <div class="trust-row">
+      <div class="trust-item"><b>25,000+</b>clients served</div>
+      <div class="trust-item"><b>4.5★</b>from 647 reviews</div>
+      <div class="trust-item"><b>25 yrs</b>in Madison</div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-tag">Open Today</div>
+    <div class="swatch-strip">
+      <div class="swatch" style="background:#E7B9B0"></div>
+      <div class="swatch" style="background:#C79A56"></div>
+      <div class="swatch" style="background:#9D7280"></div>
+      <div class="swatch" style="background:#3F2A30"></div>
+      <div class="swatch" style="background:#EFD9D4"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad" id="services">
+  <div class="section-head">
+    <div class="eyebrow">What we offer</div>
+    <h2>A full menu, no guesswork on price.</h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <h3>Classic Manicure</h3>
+      <p>Shape, cuticle care, and polish of your choice.</p>
+      <div class="service-price"><span>30 min</span><span>From $25</span></div>
+    </div>
+    <div class="service-card">
+      <h3>Gel Manicure</h3>
+      <p>Chip-resistant gel color, cured to a glossy finish.</p>
+      <div class="service-price"><span>45 min</span><span>From $40</span></div>
+    </div>
+    <div class="service-card">
+      <h3>Spa Pedicure</h3>
+      <p>Soak, exfoliation, massage, and polish.</p>
+      <div class="service-price"><span>50 min</span><span>From $45</span></div>
+    </div>
+    <div class="service-card">
+      <h3>Dipping Powder</h3>
+      <p>Durable color with a strengthened, natural finish.</p>
+      <div class="service-price"><span>50 min</span><span>From $50</span></div>
+    </div>
+    <div class="service-card">
+      <h3>Acrylic Full Set</h3>
+      <p>Custom length and shape, built from scratch.</p>
+      <div class="service-price"><span>60 min</span><span>From $55</span></div>
+    </div>
+    <div class="service-card">
+      <h3>Gel-X Extensions</h3>
+      <p>Lightweight, flexible tips for a natural look.</p>
+      <div class="service-price"><span>60 min</span><span>From $60</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad gallery-band" id="gallery">
+  <div class="section-head">
+    <div class="eyebrow">Recent work</div>
+    <h2>Fresh sets, every week.</h2>
+  </div>
+  <div class="gallery-grid">
+    <div class="g g1">Lavender French Tips</div>
+    <div class="g g2">Hand-Painted Florals</div>
+    <div class="g g3">Bold Statement Set</div>
+    <div class="g g4">Everyday Elegance</div>
+    <div class="g g5">Summer Coral</div>
+  </div>
+  <p class="gallery-note">Real client work — updated weekly. (Swap in your actual photos here.)</p>
+</section>
+
+<section class="section-pad" id="reviews">
+  <div class="review-score-banner">
+    <div class="big">4.5</div>
+    <div>
+      <div class="stars">★★★★★</div>
+      <div style="font-size:0.85rem; color:#5a474c;">Based on 647 Google reviews</div>
+    </div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p>"Hands down, the most professional and pleasant experience I've had at a nail salon. Nini was so attentive and recreated exactly what I wanted."</p>
+      <div class="review-name">— Lissie T.</div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p>"The clean, comfortable atmosphere makes every visit feel special. My go-to spot in Madison for gel manicures."</p>
+      <div class="review-name">— Google Reviewer</div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p>"Skilled artists, great attention to detail, and the dipping powder lasts so much longer than other salons I've tried."</p>
+      <div class="review-name">— Google Reviewer</div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad contact-band" id="visit">
+  <div class="hours-card">
+    <h3 style="color:var(--plum); margin-bottom:18px; font-size:1.2rem;">Hours</h3>
+    <div class="hours-row today"><span>Today · Monday</span><span>9:00 AM – 8:00 PM</span></div>
+    <div class="hours-row"><span>Tuesday</span><span>9:00 AM – 8:00 PM</span></div>
+    <div class="hours-row"><span>Wednesday</span><span>9:00 AM – 8:00 PM</span></div>
+    <div class="hours-row"><span>Thursday</span><span>9:00 AM – 8:00 PM</span></div>
+    <div class="hours-row"><span>Friday</span><span>9:00 AM – 8:00 PM</span></div>
+    <div class="hours-row"><span>Saturday</span><span>9:00 AM – 8:00 PM</span></div>
+    <div class="hours-row"><span>Sunday</span><span>11:00 AM – 7:00 PM</span></div>
+  </div>
+  <div class="visit-card">
+    <h3>Visit Us</h3>
+    <div class="visit-line"><b>Address:</b> 684 South Whitney Way, Madison, WI 53711</div>
+    <div class="visit-line"><b>Phone:</b> (608) 492-3846</div>
+    <div class="visit-line"><b>Parking:</b> Wheelchair accessible lot &amp; entrance</div>
+    <div class="visit-line"><b>Amenities:</b> Free Wi-Fi, restroom on site</div>
+    <div class="visit-line"><b>Payments:</b> All major cards &amp; mobile pay accepted</div>
+    <a href="#" class="cta-primary" style="display:inline-block; margin-top:16px;">Get Directions</a>
+  </div>
+</section>
+
+<section class="final-cta">
+  <h2>Your next set is one tap away.</h2>
+  <p>Skip the call — book your appointment online in under a minute.</p>
+  <a href="#" class="cta-primary">Book Your Appointment</a>
+</section>
+
+<footer>
+  Nini Nails &amp; Spa · 684 South Whitney Way, Madison, WI 53711 · (608) 492-3846
+</footer>
+
+</body>
+</html>
